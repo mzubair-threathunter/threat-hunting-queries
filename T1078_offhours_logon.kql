@@ -1,0 +1,6 @@
+SigninLogs
+| where ResultType == 0
+| extend hour = datetime_part("hour", TimeGenerated)
+| where hour < 6 or hour > 21
+| summarize Logons = count(), Locations = make_set(Location) by UserPrincipalName, bin(TimeGenerated, 1d)
+| where Logons > 3

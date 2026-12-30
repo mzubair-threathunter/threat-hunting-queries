@@ -1,0 +1,4 @@
+index=windows sourcetype="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1
+| where match(CommandLine, "(?i)-(enc|encodedcommand)\s")
+| stats count min(_time) as first_seen max(_time) as last_seen values(CommandLine) by host, User, ParentImage
+| sort - count
