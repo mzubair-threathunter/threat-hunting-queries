@@ -1,28 +1,14 @@
-# Hi, I'm Mohammed 👋
+## How it works
 
-Threat Hunter and Security Analyst with 14+ years in threat detection, incident response, and SOC operations. I focus on MITRE ATT&CK-based hunting, SIEM detection engineering, and Python automation for security workflows.
+Each query looks for a specific attacker behavior in endpoint or sign-in logs, then summarizes the results so an analyst can decide what to investigate.
 
-**Focus areas**
-- Threat hunting and compromise assessment (MITRE ATT&CK)
-- SIEM detection engineering (Splunk SPL, Microsoft Sentinel KQL, Sigma)
-- Alert enrichment and triage automation (Python)
-- Incident response and digital forensics
+- **T1059.001_encoded_powershell.spl (Splunk):** Finds Sysmon process-creation events where PowerShell runs with an encoded command, then groups the results by host, user, and parent process to show repeated activity.
+- **T1078_offhours_logon.kql (Microsoft Sentinel):** Finds successful sign-ins outside business hours (before 6 AM or after 9 PM), then counts logons per user per day and flags users with more than three.
 
-**Tools I work with**
-Splunk · Microsoft Sentinel · CrowdStrike Falcon · Defender XDR · QRadar · Python · PowerShell
+## Tuning notes
+- Adjust the working-hours window and the threshold to match normal behavior in your environment.
+- Start with a short time range, then widen it once results look reliable.
 
-**Certifications**
-CISM · SC-200 · AZ-500 · CCNP
-
-## 📌 Pinned projects
-
-- **[threat-hunting-queries](https://github.com/mzubair-threathunter/threat-hunting-queries)**: SIEM hunt queries (SPL and KQL) organized by MITRE ATT&CK technique
-- **[sigma-detection-rules](https://github.com/mzubair-threathunter/sigma-detection-rules)**: Sigma rules for common threats, with notes on testing
-- **[alert-enrichment-python](https://github.com/mzubair-threathunter/alert-enrichment-python)**: Python script that enriches alerts with IOC lookups, using sample data
-- **[ioc-triage-tool](https://github.com/mzubair-threathunter/ioc-triage-tool)**: CLI tool that parses indicator lists and summarizes threat feed matches
-
-## 📫 Contact
-- LinkedIn: [linkedin.com/in/abdul-rahman-mohammed-zubair-2867a81b0](https://www.linkedin.com/in/abdul-rahman-mohammed-zubair-2867a81b0)
-- Email: abdul.rahman.zubair@gmail.com
-
-> All code and data in these repositories are original, sanitized, or synthetic. No employer material is included.
+## Next steps
+- Add a query for suspicious scheduled task creation (T1053)
+- Add a query for LSASS access patterns (T1003)
